@@ -6,6 +6,7 @@
  * 2. [Performance] 并发抓取所有机场，速度提升 300%。
  * 3. [Integrity] 100% 恢复了用户提供的原始规则、DNS、TUN 配置，不进行删减。
  * 4. [Fix] 针对 Chrome 地址栏转圈优化了 fake-ip-filter 和 DNS 策略。
+ * 5. [Feature] 新增 🪙 Crypto 虚拟币分组与 Binance/OKX 等泛域名分流规则。
  */
 
 const CONFIG = {
@@ -234,6 +235,9 @@ sniffer:
     - '+.okx.cab'
     - '+.okex.org'
     - '+.binance.com'
+    - '+.binance.me'
+    - '+.binance.info'
+    - '+.bnbstatic.com'
     - '+.google.com'
     - '+.openai.com'
 
@@ -281,6 +285,15 @@ proxies:
 ${nodes.length > 0 ? nodes.join("\n") : "[]"}
 
 proxy-groups:
+  - name: "🪙 Crypto"
+    type: select
+    proxies:
+      - "🇯🇵 Japan"
+      - "🇸🇬 Singapore"
+      - "🏮 Taiwan"
+      - "🇺🇸 USA"
+      - "🌍 Others"
+
   - name: "🤖 AI Services"
     type: select
     proxies:
@@ -358,6 +371,7 @@ ${makeGroup(others)}
       - "🇭🇰 Hong Kong"
       - "📉 Auto Fallback"
       - "🤖 AI Services"
+      - "🪙 Crypto"
       - "🏮 Taiwan"
       - "🇯🇵 Japan"
       - "🇸🇬 Singapore"
@@ -458,6 +472,42 @@ rules:
   - GEOSITE,category-ads-all,🛑 AdBlock
   - DOMAIN-SUFFIX,telemetry.microsoft.com,🛑 AdBlock
   - DOMAIN-SUFFIX,stats.g.doubleclick.net,🛑 AdBlock
+
+  # 🪙 虚拟币与交易所泛域名规则 (优先匹配，防止被后续规则或香港节点拦截)
+  - GEOSITE,binance,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.com,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.me,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.info,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.org,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.cloud,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.net,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.co,🪙 Crypto
+  - DOMAIN-SUFFIX,binance.us,🪙 Crypto
+  - DOMAIN-SUFFIX,binancecnt.com,🪙 Crypto
+  - DOMAIN-SUFFIX,binancezh.com,🪙 Crypto
+  - DOMAIN-SUFFIX,binancezh.info,🪙 Crypto
+  - DOMAIN-SUFFIX,binancezh.top,🪙 Crypto
+  - DOMAIN-SUFFIX,binancezh.cc,🪙 Crypto
+  - DOMAIN-SUFFIX,binancezh.net,🪙 Crypto
+  - DOMAIN-SUFFIX,bnbstatic.com,🪙 Crypto
+  - DOMAIN-SUFFIX,bnbchain.org,🪙 Crypto
+  - DOMAIN-SUFFIX,bscscan.com,🪙 Crypto
+  - DOMAIN-SUFFIX,saasexch.com,🪙 Crypto
+  - DOMAIN-SUFFIX,saasexch.cc,🪙 Crypto
+  - DOMAIN-SUFFIX,saasexch.co,🪙 Crypto
+  - DOMAIN-SUFFIX,saasexch.io,🪙 Crypto
+  - DOMAIN-KEYWORD,binance,🪙 Crypto
+  - GEOSITE,okx,🪙 Crypto
+  - DOMAIN-SUFFIX,okx.com,🪙 Crypto
+  - DOMAIN-SUFFIX,okex.com,🪙 Crypto
+  - DOMAIN-SUFFIX,oklink.com,🪙 Crypto
+  - DOMAIN-SUFFIX,okxcdn.com,🪙 Crypto
+  - DOMAIN-SUFFIX,bybit.com,🪙 Crypto
+  - DOMAIN-SUFFIX,bitget.com,🪙 Crypto
+  - DOMAIN-SUFFIX,gate.io,🪙 Crypto
+  - DOMAIN-SUFFIX,coinbase.com,🪙 Crypto
+  - DOMAIN-SUFFIX,coingecko.com,🪙 Crypto
+  - DOMAIN-SUFFIX,coinmarketcap.com,🪙 Crypto
 
   - DOMAIN-SUFFIX,gmail.com,🇺🇸 USA
   - DOMAIN-SUFFIX,googlemail.com,🇺🇸 USA
